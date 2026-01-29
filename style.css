@@ -1,0 +1,225 @@
+/* --- 1. VARIABEL & RESET --- */
+:root {
+  --primary: #0056b3;       /* Biru utama yang profesional */
+  --secondary: #00b4d8;    /* Biru muda untuk aksen */
+  --light: #f4f7f6;        /* Putih keabu-abuan untuk latar belakang */
+  --white: #ffffff;        /* Putih murni */
+  --dark: #2d3436;         /* Warna teks gelap */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Bayangan lembut untuk efek modern */
+  --transition: all 0.3s ease; /* Transisi halus untuk animasi */
+}
+
+* {
+  margin: 0;               /* Menghapus jarak luar bawaan browser */
+  padding: 0;              /* Menghapus jarak dalam bawaan browser */
+  box-sizing: border-box;  /* Agar padding tidak merusak ukuran lebar elemen */
+  scroll-behavior: smooth; /* Efek scroll halus saat klik menu navigasi */
+}
+
+body {
+  font-family: 'Poppins', sans-serif; /* Menggunakan font Poppins sesuai link Google Font di HTML-mu */
+  background-color: var(--light);
+  color: var(--dark);
+  line-height: 1.6;        /* Memberikan ruang antar baris teks */
+}
+
+/* --- 2. NAVIGASI --- */
+header {
+  background: var(--white);
+  padding: 15px 0;
+  box-shadow: var(--shadow);
+  position: sticky;        /* Membuat navbar tetap di atas saat scroll */
+  top: 0;
+  z-index: 1000;           /* Memastikan navbar tidak tertutup elemen lain */
+}
+
+nav {
+  display: flex;           /* Mengaktifkan mode sejajar */
+  justify-content: space-between; /* Logo di kiri, Menu di kanan */
+  align-items: center;     /* Sejajar secara vertikal */
+  max-width: 1200px;       /* Lebar maksimal konten navbar */
+  margin: 0 auto;          /* Navbar rata tengah */
+  padding: 0 20px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.logo span {
+  color: var(--secondary); /* Warna berbeda untuk kata 'Empat' */
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;        /* Menghilangkan titik list */
+}
+
+.nav-links li {
+  margin-left: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;   /* Menghilangkan garis bawah link */
+  color: var(--dark);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--primary);   /* Warna berubah saat kursor menyentuh menu */
+}
+
+/* --- 3. HERO SECTION --- */
+.hero-kelompok {
+  height: 90vh;            /* Tinggi hero hampir seukuran layar penuh */
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+              url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1350&q=80'); /* Background gambar dengan lapisan gelap */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-overlay p {
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+.hero-overlay h1 {
+  font-size: 4rem;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.btn-cek {
+  display: inline-block;
+  padding: 12px 35px;
+  background-color: var(--primary);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: var(--transition);
+  margin-top: 20px;
+}
+
+.btn-cek:hover {
+  background-color: var(--secondary);
+  transform: scale(1.05);  /* Efek membesar sedikit saat di-hover */
+}
+
+/* --- 4. SECTION CONTAINER --- */
+.section-container {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;          /* Menengahkan seluruh bagian konten */
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  color: var(--primary);
+  position: relative;
+}
+
+.section-title::after {    /* Menambahkan garis kecil di bawah judul */
+  content: '';
+  width: 80px;
+  height: 4px;
+  background: var(--secondary);
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* --- 5. GRID ANGGOTA (KARTU SEJAJAR) --- */
+.kelompok-grid {
+  display: grid;           /* Menggunakan CSS Grid untuk tata letak kolom */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Kolom otomatis menyesuaikan lebar layar */
+  gap: 30px;               /* Jarak antar kartu */
+}
+
+.kelompok-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;        /* Agar gambar tidak keluar dari radius kartu */
+  box-shadow: var(--shadow);
+  text-decoration: none;   /* Karena kartu adalah link (tag <a>) */
+  color: inherit;
+  transition: var(--transition);
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.kelompok-card:hover {
+  transform: translateY(-10px); /* Efek kartu terangkat */
+}
+
+.card-img img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;       /* Memastikan foto profil tidak penyok */
+}
+
+.card-info {
+  padding: 20px;
+}
+
+.card-info h3 {
+  color: var(--primary);
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+/* --- 6. MAKALAH & VIDEO SECTION --- */
+.content-wrapper, .video-wrapper {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.pdf-container, .video-container {
+  width: 100%;
+  height: 500px;           /* Tinggi area tampilan PDF dan Video */
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.content-desc, .video-desc {
+  text-align: center;
+}
+
+/* --- 7. FOOTER --- */
+footer {
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 40px 0;
+  margin-top: 50px;
+}
+
+/* --- 8. RESPONSIVE DESIGN (Layar Kecil/HP) --- */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;         /* Sembunyikan menu di HP (bisa dikembangkan dengan hamburger menu) */
+  }
+  
+  .hero-overlay h1 {
+    font-size: 2.5rem;     /* Perkecil teks judul di HP */
+  }
+
+  .pdf-container, .video-container {
+    height: 300px;         /* Perkecil tinggi tampilan di HP */
+  }
+}
